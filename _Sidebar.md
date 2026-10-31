@@ -1,0 +1,28 @@
+**tPoseidon**
+
+- [Home](Home)
+
+**Get started**
+
+- [Installing](Installing)
+- [Choosing who plays](Choosing-who-plays)
+- [Accounts and character slots](Accounts-and-character-slots)
+- [Playing and the launcher](Playing-and-the-launcher)
+
+**Run your server**
+
+- [The control panel](The-control-panel)
+- [Client check](Client-check)
+- [Game master tools](Game-master-tools)
+- [Updating and backups](Updating-and-backups)
+- [Hosting securely](Hosting-securely)
+
+**For your players**
+
+- [Making your own launcher](Making-your-own-launcher)
+
+**Help**
+
+- [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
+- [Discord](https://discord.gg/RAfSMmBm7)
+- [Downloads](https://github.com/DeltaForceT/tPoseidon/releases)
