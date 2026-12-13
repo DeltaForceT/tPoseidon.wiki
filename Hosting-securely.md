@@ -136,7 +136,7 @@ tposeidon security disallow 198.51.100.4
 
 Running servers pick these up within a few seconds. You do not restart anything.
 
-In the panel, press **Security**. The window "tPoseidon security" shows the connection guard: the servers, **Blocked addresses** (with an Unban button for each), a box to ban an address (for 1 hour, 1 day, 1 week or until unbanned), **Always allowed** and **Recent incidents**.
+In the panel, press **Security** and open the page **Connection guard**. It shows the servers, **Blocked addresses** (with an Unban button for each), a box to ban an address (for 1 hour, 1 day, 1 week or until unbanned), **Always allowed** and **Recent incidents**.
 
 The lists are kept in `run/security/bans.json`.
 
@@ -153,8 +153,9 @@ Either way, set the public address in setup to the proxy's address, because the 
 
 - **`tposeidon.json`** holds the database password. Keep it to yourself. Do not post it, and remove the password before you share it.
 - **The launcher signing key** (`launcher-signing-key.json` in your tPoseidon folder). Whoever has it can push files to your players' launchers. Keep it private. It is copied into your backups, so keep the backups private too. If you think someone has it, change it: `tposeidon launcher rotate-key --yes`. See [Making your own launcher](Making-your-own-launcher).
+- **Making accounts from the game** (`TPOSEIDON_OPEN_REGISTRATION=1`) lets anybody who can reach your server make accounts. Leave it off unless you want that.
 - **Passwords** of players travel to your web port. Use HTTPS.
 - **Updates**: only publish your own files to players, never the original game files.
 - **Security problems**: if you find a way to crash a server from outside, read another player's data or log in without the password, do not post it in public. Use the "Report a vulnerability" button in the Security tab of the repository: https://github.com/DeltaForceT/tPoseidon/security
 
-Only the latest version gets fixes during the beta, so keep your server updated. See [Updating and backups](Updating-and-backups).
+Only the latest version gets fixes, so keep your server updated. See [Updating and backups](Updating-and-backups).

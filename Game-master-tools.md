@@ -36,36 +36,40 @@ tposeidon gm list
 tposeidon gm unregister --character Boss
 ```
 
-In the panel: **GM**, tab **GM accounts**, page **Registered GMs**. Type the character name and press **Register** or **Unregister**.
+In the panel: **Security**, page **GM accounts**. Type the character name and press **Register** or **Unregister**.
 
 ## Step 2. Use the GM window
 
 1. Start the servers.
-2. Press **GM** in the panel's top bar. The window is called "tPoseidon game master".
-3. Type your GM character in **GM character** and the account password in **Account password**.
-4. Press **Connect**. Press **Disconnect** when you are done.
+2. Press **GM** in the panel's top bar.
+3. Connect your GM: click **GM: not connected** at the bottom of the main window, or the line at the bottom of a page that needs it. Type your GM character and the password of its account. You do this once, every page uses it.
 
-Every action shows what the server answered in the **Results** area. Actions that you cannot take back ask you to confirm first.
+**Find a function** above the pages searches every tab and button. Type `kick`, `teach` or `invisible` and press Enter to go there.
 
-The tabs:
+On **Players** and **Blocks and penalties** you choose the player once, at the top. Type part of a character or account name, press **Find** and pick one. Every tab then works on that player.
 
-| Tab | Pages | What you can do |
-|---|---|---|
-| **Players** | Find, Help or move, Membership, Accounts, Remove | Find a player, see where everyone is, teleport, give items (also to the cash box and to My Camp), teach a skill, set a level, send a memo, make or reset player accounts, kick, close a player's My Camp, shop or chat room. |
-| **Blocks and penalties** | Who, Blocks on a character, Account, Penalty setup | Block a character for some minutes (normal, chat, trade, move, My Camp, shop, chat room). Sanction an account. Penalize an account for a length of time. |
-| **Spawns** | Where, Monsters, Clear | Summon monsters and NPCs by name from a picker. Remove monsters. |
-| **World and events** | Announce, Map, Events | Send notices, run OX quizzes, change the music, plan EXP events and ability events. |
-| **Guilds** | Guild, Guild games | Move guild members, send memos, block or dissolve a guild, open or close guild games. |
-| **GM accounts** | Registered GMs, Your GM in the game | Register GM characters. Switch your own GM on as a GM in the game, flying form, speed, immortal, invisible. |
-| **Help** | | The list of chat commands, tool commands and database commands. |
+| Page | What you can do |
+|---|---|
+| **Players** | See where everyone is, teleport, give items (also to the cash box and to My Camp), teach a skill, set the level and the TM level, send a memo, give membership, kick, close a player's My Camp, shop or chat room. |
+| **Blocks and penalties** | Block a character for some minutes (normal, chat, trade, move, My Camp, shop, chat room), or penalize an account for a length of time. |
+| **Guilds** | Move guild members, send memos, block or dissolve a guild, open or close guild games. |
+| **Spawns** | Summon monsters and NPCs by name from a picker. Remove monsters. |
+| **Events** | Plan EXP events and ability events, run the OX quiz, switch Jump Up. |
+| **Announcements** | Send a notice or a megaphone notice to everyone. |
+| **Map tools** | Tools for the map your GM stands on, such as the music. |
+| **My GM** | Log your GM in as GM in the game, flying form, speed, immortal, invisible. |
 
-The window needs the game data from your client to fill the pickers (items, monsters, NPCs, maps, skills). If it says that the game data is still loading, wait a moment.
+The panel shows what the server answered. Actions that you cannot take back ask you to confirm first.
+
+For Halloween, Christmas and other seasonal events, use **Tools**, **Events**. See [Making your own content](Making-your-own-content).
+
+All commands are also listed in the panel under **Help**, **GM commands**.
 
 ## Step 3. Turn your GM on in the game
 
 Log in to the game with your GM character. Then do one of these:
 
-- In the GM window: **GM accounts**, page **Your GM in the game**, press **Log my GM in as GM**.
+- In the GM window, open the page **My GM** and log your GM in as GM.
 - On the command line: `tposeidon gm game-flag on --gm Boss`.
 - In the game chat, type `@login <password>` with the account password.
 
@@ -114,6 +118,7 @@ Words in `<>` are needed. Words in `[]` are optional. Put text with spaces in qu
 | `account-block on\|off <name>` | Marks the account of a character as sanctioned, or back to normal. |
 | `memo <name> <text>` | Sends a memo. |
 | `set-level <name> <level>` | Raises an online character to a level, 1 to 400. A lower level is refused. |
+| `set-tm-level <name> <level>` | Raises the TM level of an online character. |
 | `learn-skill <name> <skillId> <level>` | Teaches an online character a skill. No TM points are used. |
 | `present <name> <itemId> [count]` | Puts items in the bag of a character who is in the game. |
 | `present-box <name> <itemId> [count] [hours]` | Puts items in the cash box. Hours is the period of a timed item. |
@@ -237,6 +242,10 @@ Log in first with `@login <password>`, or turn the GM flag on from the GM window
 | `@fly on\|off` | Flying or walking form of your GM eagle. |
 | `@learnskill <skillId> <level> [name]` | Teach yourself, or the named online character, a skill. |
 | `@level <level> [name]` | Raise yourself, or the named character, to a level (up to 400). |
+| `@tmlevel <level> [name]` | Raise your own TM level, or the named character's. |
+| `@color on\|off` | Show your chat lines in the GM colour. |
+| `@content reload` | Load your content packs again without a restart. |
+| `@script reload` | Load your scripts again without a restart. |
 | `@memo <name> "text"` | Send a memo. |
 | `@rmvplayershop <name>`, `@rmvmycamp <name>`, `@rmvmychat <name>` | Close a player's shop, My Camp or chat room. |
 | `@supernotice [colour] "text"` | Notice to everyone in the chat lobby. |
@@ -255,4 +264,4 @@ If a command is not understood, the answer tells you to type `@commandhelp`.
 
 ## Scripts
 
-You can add NPCs, quests and events with plain text script files (`.tscript`). The commands `tposeidon scripts check`, `tposeidon scripts reload` and `tposeidon scripts folder` check them, reload them and print their folder. The script language is described in the repository: https://github.com/DeltaForceT/tPoseidon/tree/main/docs/scripting
+The map editor makes NPC dialogues and quests without code, see [Making your own content](Making-your-own-content). You can also write them yourself as plain text script files (`.tscript`). The commands `tposeidon scripts check`, `tposeidon scripts reload` and `tposeidon scripts folder` check them, reload them and print their folder. The script language is described in the repository: https://github.com/DeltaForceT/tPoseidon/tree/main/docs/scripting

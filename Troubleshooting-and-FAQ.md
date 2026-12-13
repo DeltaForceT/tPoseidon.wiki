@@ -25,7 +25,7 @@ Stop the servers first: `tposeidon stop`, or the stop button in the panel. Then 
 
 ### A server does not start, or "port in use"
 
-Another program may already use one of the ports. Run `tposeidon status` to see the ports. Change the port on the **Ports** page of the setup wizard, or close the other program. The client always uses lobby port 9980, so keep the lobby on 9980. Look at that server's log (see below).
+Another program may already use one of the ports. Run `tposeidon status` to see the ports. Change the port in **Settings**, **Network**, or close the other program. The client always uses lobby port 9980, so keep the lobby on 9980. Look at that server's log (see below).
 
 ### `tposeidon start` refuses and names a setting
 
@@ -55,7 +55,7 @@ All the steps are on [Choosing who plays](Choosing-who-plays).
 
 ### My public address changed
 
-Home addresses can change after a router restart. Run `tposeidon setup` again with the new address, or use a domain name. Make a new server file and give it to your friends.
+Home addresses can change after a router restart. Change it in **Settings**, **Network**, or use a domain name. Make a new server file and give it to your friends.
 
 ### The launcher says "The server's web port is closed" or "cannot be reached"
 
@@ -91,7 +91,7 @@ The lobby refuses a login when the account is still marked as logged in. This ca
 
 The client language does not match your client's game data.
 
-1. In the panel open the "..." menu, then **Client language**.
+1. In the panel open the arrow beside **Play** and find **Client language**.
 2. Try **English** or **Korean**, or go back to **Automatic (from the game data)**.
 3. Restart the servers.
 4. Open the panel log and find the line that starts with "Client mode". It says which of `data/libconfig.dat` and `data/libconfig_eng.dat` the client and the servers use.
@@ -104,13 +104,15 @@ Choose the **Client language** that matches your client (see above). In Korean m
 
 The client setting `Use3DEffect` is 0. Turn it on in the launcher's game settings (**Options**). The client check warns about this. See [Client check](Client-check).
 
-### Move to starting screen freezes the client
+### I cannot make a fifth character
 
-This was fixed in 0.75.2-beta. Update. See [Updating and backups](Updating-and-backups).
+An account holds 4 characters by default. Raise the number of character slots (up to 8). See [Accounts and character slots](Accounts-and-character-slots).
 
-### I cannot make a fourth character
+### I changed something in an editor and nothing happened
 
-An account holds 3 characters by default. Raise the number of character slots (up to 8). See [Accounts and character slots](Accounts-and-character-slots).
+- New maps, items, monsters and quests from a content pack need a restart of the servers.
+- Other players see new clothes, items and maps after you publish a launcher update. See [Making your own launcher](Making-your-own-launcher).
+- Look at **Tools**, **Content packs**. A pack with an error is not loaded, and the page tells you what is wrong.
 
 ## Client check problems
 
@@ -169,7 +171,7 @@ If I can make the bug happen on my own server, I can usually fix it. I need the 
    - On Discord, post in `#bug-reports` with the template in the channel: https://discord.gg/RAfSMmBm7
    - Or use the GitHub form: https://github.com/DeltaForceT/tPoseidon/issues/new?template=bug_report.yml
 
-Always write your **version** (for example `0.75.2-beta`), your Windows version, and how you installed PostgreSQL (the installer or Docker).
+Always write your **version** (for example `1.0.0`), your Windows or Linux version, and how you installed PostgreSQL (the installer or Docker).
 
 ### Security problems
 
@@ -177,11 +179,15 @@ If a bug lets someone crash a server from outside, change another player's data,
 
 ## FAQ
 
-**Is it free?** Yes. During the beta it is free to download, run and host for yourself and your community. You cannot publish modified builds or forks, and you cannot re-upload the packages.
+**Is it free?** Yes. tPoseidon is free software under the [GNU GPL, version 3 or later](https://github.com/DeltaForceT/tPoseidon/blob/main/LICENSE). You can run it, host it, change it and share it. If you give a changed version to others, give them the source too.
 
 **Does it come with the game?** No. Every player needs their own KR 2014 client (the 2014.01.28 KR client). Do not ask for client files in the project's spaces. Posts that share or ask for them are removed.
 
-**Does it run on Linux or macOS?** Not yet. The release packages are for Windows x64 only. Other systems may come with version 1.0.
+**Does it run on Linux or macOS?** Linux x64, yes: the servers and the `tposeidon` command work there. The panel on Linux has had less testing than on Windows, and the game client needs Wine. There is no macOS package, because I cannot test it.
+
+**Can I change the rates?** Yes. **Settings**, **Rules** in the panel has EXP, TM, Galder and item drops. What a single monster drops is in **Tools**, **Drops**.
+
+**Can I add my own maps, quests or clothes?** Yes, without code. See [Making your own content](Making-your-own-content).
 
 **Can I host for many players?** Yes, but read [Hosting securely](Hosting-securely) first. Do not host strangers from your home connection.
 

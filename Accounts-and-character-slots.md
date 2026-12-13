@@ -30,13 +30,16 @@ Be careful with `--password`. Other people on the PC can see commands in some pl
 
 ### In the control panel
 
-1. Open the panel and press **GM** in the top bar.
-2. Open the tab **Players**.
-3. Open the page **Accounts**.
-4. In the section "Player accounts" type the account name, then the password in **Password** and again in **Again**.
-5. Press **Create account**. The panel asks you to confirm.
+1. Open the panel and press **Security** in the top bar.
+2. Open the page **Player accounts**.
+3. Type the account name and the password twice.
+4. Press **Create account**. The panel asks you to confirm.
 
-You do not have to press **Connect** in the GM window for this. It talks to the database directly.
+You do not need to connect a GM for this. It talks to the database directly.
+
+### In the game
+
+The game client has its own window for a new id. It is switched off, because anybody who can reach your server could make accounts with it. To allow it, set the environment variable `TPOSEIDON_OPEN_REGISTRATION=1` before you start the servers.
 
 ## Set a new password
 
@@ -46,7 +49,7 @@ A player forgot the password? Set a new one.
 tposeidon account password player1
 ```
 
-In the panel: **GM**, **Players**, **Accounts**, type the account and the new password twice, then press **Set password**. The old password stops working at once.
+In the panel: **Security**, **Player accounts**, type the account and the new password twice, then press **Set password**. The old password stops working at once.
 
 ## See the accounts
 
@@ -58,7 +61,7 @@ It shows the accounts, when they were made, and the GM and membership marks. In 
 
 ## The Play account
 
-The Play account is the account that the Play function logs in with, on the server PC. The control panel shows it next to the **Client** button. Click it to pick another account. On the command line:
+The Play account is the account that the Play function logs in with, on the server PC. In the panel, the arrow beside **Play** holds the account. Pick another one there. On the command line:
 
 ```
 tposeidon play --account player1
@@ -68,12 +71,12 @@ The choice is remembered for next time. See [Playing and the launcher](Playing-a
 
 ## Character slots per account
 
-The original game lets an account hold 3 characters. That is the default. You can allow up to 8, because the game client shows 8 character cards.
+An account can hold 4 characters by default. You can allow up to 8, because the game client shows 8 character cards.
 
 Change it in one of these ways:
 
-- the setup wizard, page **Character slots**,
-- the panel's "..." menu, **Character slots per account...**, then **Save**,
+- the setup, page **Character slots**,
+- the panel: **Settings**, **Rules**,
 - the command line:
 
 ```
@@ -95,7 +98,7 @@ tposeidon cash --account player1
 tposeidon cash --account player1 --grant 5000
 ```
 
-The first command shows the balance. The second adds 5000. Use a minus sign to take cash away, for example `--grant -500`. If the shop mode is `free` or `disabled`, balances are not used. Run `tposeidon setup --cash balance` to switch.
+The first command shows the balance. The second adds 5000. Use a minus sign to take cash away, for example `--grant -500`. If the shop mode is `free` or `disabled`, balances are not used. Change the mode in **Settings**, **Rules**, or run `tposeidon setup --cash balance`.
 
 ## Membership
 

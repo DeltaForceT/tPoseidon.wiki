@@ -1,6 +1,6 @@
 # Choosing who plays
 
-Setup asks "who connects to this server". The answer decides which address the servers give to the game client. You can change it later: run `tposeidon setup` again, or open the panel's "..." menu and choose **Run first-time setup...** (stop the servers first).
+Setup asks "who connects to this server". The answer decides which address the servers give to the game client. You can change it later: stop the servers and open **Settings**, **Network** in the panel, or run `tposeidon setup` again.
 
 | Choice | Setup name | Use it when | What you do |
 |---|---|---|---|
@@ -37,7 +37,7 @@ That is all.
 3. Allow the ports in the Windows firewall (see below).
 4. Your friends connect to that address. See [Playing and the launcher](Playing-and-the-launcher).
 
-Tip: set a fixed address for this PC in your router, so the address does not change. If it changes, your friends cannot connect until you run setup again with the new address.
+Tip: set a fixed address for this PC in your router, so the address does not change. If it changes, your friends cannot connect until you change it in **Settings**, **Network**.
 
 ## Option 3. Players over the internet
 
@@ -65,6 +65,8 @@ To add the ports by hand:
 6. Give it a name, for example `tPoseidon`, and press **Finish**.
 
 If your item shop is off, leave out 9990.
+
+On Linux with ufw: `sudo ufw allow 9980,10006,13336,22006,23006,9990/tcp`.
 
 ## Router port forwarding
 

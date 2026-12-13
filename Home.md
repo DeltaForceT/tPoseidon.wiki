@@ -2,13 +2,13 @@
 
 tPoseidon is a free server emulator for the Trickster Online KR 2014 client. It runs every server the game needs (login, channel, master, system and game) on your own PC. You can play again, and you can host for your friends.
 
-I aim for the original game: the same screens, the same flow, the same mechanics, and 1x rates out of the box.
+I aim for the original game: the same screens, the same flow, the same mechanics, and 1x rates out of the box. When you want your own world, the control panel has editors for maps, NPCs, quests, shops, clothes, drops and events.
 
-tPoseidon is in beta. You can make a character and play a good part of the game, but you will find bugs and missing systems. See [Troubleshooting and FAQ](Troubleshooting-and-FAQ) when something breaks.
+Version 1.0.0 is the first release out of beta. That does not mean it is free of bugs. See [Troubleshooting and FAQ](Troubleshooting-and-FAQ) when something breaks.
 
 ## What you need
 
-1. A Windows PC (64-bit). Releases are Windows x64 only for now.
+1. Windows 10 or 11 (64-bit), or Linux x64.
 2. PostgreSQL 14 or newer. It stores accounts and characters. The [Installing](Installing) page shows how.
 3. The 2014.01.28 KR game client. Every player uses their own copy. I do not provide it, and I do not link to it.
 
@@ -25,25 +25,27 @@ Follow the pages in this order.
 
 Then, when you need them:
 
-- [The control panel](The-control-panel): the main window, the "..." menu, the quick-access bubble and the logs.
-- [Client check](Client-check): scan and fix the client folder.
+- [The control panel](The-control-panel): the main window, every page, the bubble and the logs.
+- [Making your own content](Making-your-own-content): maps, NPC dialogues, quests, shops, clothes, drops, events and content packs.
+- [Game master tools](Game-master-tools): make a GM character and use the GM window and commands.
 - [Making your own launcher](Making-your-own-launcher): a launcher with your server's name and look, news and updates.
-- [Game master tools](Game-master-tools): make a GM character and use the GM commands.
+- [Client check](Client-check): scan and fix the client folder.
 - [Updating and backups](Updating-and-backups): update to a new version without losing data.
 - [Hosting securely](Hosting-securely): HTTPS, the connection guard and keeping your keys safe.
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ): common problems, where the logs are, how to report a bug.
 
 ## What works
 
-The list of what works, what needs testing and what is not built yet is in the repository: [SYSTEMS.md](https://github.com/DeltaForceT/tPoseidon/blob/main/docs/beta/SYSTEMS.md). Read it before you start. Things listed as not built are not bugs.
+[SYSTEMS.md](https://github.com/DeltaForceT/tPoseidon/blob/main/docs/beta/SYSTEMS.md) lists every system and says whether I have seen it work in play. Things listed as not built are not bugs.
 
-## Beta rules in short
+What changed in each version is in the [changelog](https://github.com/DeltaForceT/tPoseidon/blob/main/CHANGELOG.md).
 
-- During the beta I offer downloads and take bug reports and suggestions. Code contributions and forks open at version 1.0.
-- You can download it, run it, and host it for yourself and your community. Do not publish modified builds or forks, and do not re-upload the packages.
+## The rules in short
+
+- tPoseidon is free software under the [GNU GPL, version 3 or later](https://github.com/DeltaForceT/tPoseidon/blob/main/LICENSE). Run it, change it, host it and share it. If you give a changed version to others, give them the source too.
 - There are no wipes. Your accounts and characters live in your own database. Back up before every update.
-- Never share client or game files in this project's spaces.
-- Put your version in every bug report, for example `0.75.2-beta`. The command `tposeidon status` prints it.
+- Never share client or game files in this project's spaces. They do not belong to me and the license does not cover them.
+- Put your version in every bug report, for example `1.0.0`. The command `tposeidon status` prints it.
 
 ## Help and community
 

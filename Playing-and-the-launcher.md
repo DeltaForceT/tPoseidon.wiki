@@ -4,16 +4,16 @@ This page has two parts. Part 1 is for you, on the server PC. Part 2 is for frie
 
 ## Part 1. Play on the server PC
 
-1. Start the servers: `tposeidon start` (or the start-all button in the panel).
-2. Start the game:
+1. Start the servers: press the start icon in the panel, or run `tposeidon start`.
+2. Press **Play** in the panel, or run:
 
 ```
 tposeidon play
 ```
 
-In the panel, press **Client** ("Launch the game client").
-
 tPoseidon starts your client, points it at your server, and logs in by itself with your Play account. You do not type a password.
+
+The arrow beside **Play** holds the account, the client language and the size of the game window (800 x 600, 1024 x 768 or full screen).
 
 ### Switch the Play account
 
@@ -21,7 +21,7 @@ tPoseidon starts your client, points it at your server, and logs in by itself wi
 tposeidon play --account player1
 ```
 
-The account must exist. The choice is remembered. In the panel, click the account name next to the **Client** button and pick another one.
+The account must exist. The choice is remembered. In the panel, open the arrow beside **Play** and pick another one.
 
 ### How the login works
 
@@ -44,13 +44,14 @@ Play changes your own client folder in these ways. Every change keeps the origin
 
 - It writes your server's address into the client program `Trickster.bin`. The original stays as `Trickster.bin.tposeidon-original`.
 - It adds the map rows that the Shadow Sanctuary and Harcon Sanctuary maps need to the client's game data. The originals stay as `.tposeidon-original` files. A client that already has the rows is not touched.
+- It adds the content packs and events you made, so you see what your players see. See [Making your own content](Making-your-own-content).
 - If the language mode needs files that your client does not have, it makes copies from the other set. Existing files are not replaced.
 
 Nothing is changed while the client is running. See [Client check](Client-check) for the full list.
 
 ### Client language
 
-The panel has a **Client language** list in the "..." menu and in the bubble. The choices are **Automatic (from the game data)**, **Korean** and **English**.
+The panel has the **Client language** behind the arrow beside **Play**, and in **Settings**, **Game client**. The choices are **Automatic (from the game data)**, **Korean** and **English**.
 
 - **Automatic** looks at the client's own game data. It starts the client in English mode when the text is translated, and in Korean mode when it is Korean.
 - English mode uses `data/libconfig_eng.dat`, `data/libconfig_eng.idx` and `data/tahoma12.fnt`.
@@ -85,8 +86,8 @@ Friends do not need the server package, PostgreSQL or the command line. They nee
 
 In the panel:
 
-1. Open the "..." menu.
-2. Choose **Share a server file for friends...**. The window is called "Share your server".
+1. Press **Launcher**.
+2. Open the page **Share server file**.
 3. Check **Name**, **Web address**, **Note** (optional) and **Colour** (optional, like `#3B82F6`).
 4. Press **Save server file...** and choose where to save it.
 

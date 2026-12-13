@@ -1,6 +1,6 @@
 # Making your own launcher
 
-Instead of asking players to add your server by hand, you can build a launcher that is yours. It has your server's name, logo and colours. It shows your news. It updates your players' clients with your own content files.
+Instead of asking players to add your server by hand, you can build a launcher that is yours. It has your server's name, logo and colours. It shows your news. It updates your players' clients with your own content: maps, clothes, items and everything else you made under [Making your own content](Making-your-own-content).
 
 You need:
 
@@ -10,7 +10,7 @@ You need:
 ## Build the launcher
 
 1. Open the control panel.
-2. Open the "..." menu, then **Launcher**, then **Make a launcher for your players...**.
+2. Press **Launcher** and open the page **Build a launcher**.
 3. Go through five steps.
 
 | Step | What you set |
@@ -64,9 +64,9 @@ Only publish your own files. Never publish the original game files, and never pu
 
 ## Edit news and updates in the panel
 
-Open the "..." menu, then **Launcher**, then **Edit launcher news and updates...**. The window is called "Launcher updates". It has six sections.
+Press **Launcher** in the panel. These pages are for your updates.
 
-| Section | What you do |
+| Page | What you do |
 |---|---|
 | News | Add, edit and remove posts (title, date, text, optional picture). Use **Pin** to put a post above the others. Use **Move up** and **Move down** to reorder. |
 | Banner | Choose or replace the top picture. PNG or JPG, at most 2 MB. The launcher shows it at 630 x 210. A smaller picture works but looks blurry. |
@@ -77,10 +77,12 @@ Open the "..." menu, then **Launcher**, then **Edit launcher news and updates...
 
 ## Publish
 
+Publish also sends out your content packs, your My Shop goods and the map decorations of a running event. The launcher builds them into the game data on each player's own PC, from that player's own client.
+
 Nothing reaches players until you publish.
 
 1. Put your files in the folders, or use the panel window.
-2. Press **Publish** in that window, or open the "..." menu, then **Launcher**, then **Publish launcher update**, or run:
+2. Open the page **Publish** and press the button there, or run:
 
 ```
 tposeidon launcher publish
@@ -94,7 +96,7 @@ Publish again whenever you change anything.
 
 Branded launchers update themselves. After you rebuild your launcher (new look, new links, a newer tPoseidon):
 
-1. On the last page of the wizard press **Hand it out as an update**. Or, in the Publish section, press **Choose a launcher zip...** and pick the zip. The command line does the same: `tposeidon launcher publish --launcher <zip>`.
+1. On the last page of the wizard press **Hand it out as an update**. Or, on the **Publish** page, press **Choose a launcher zip...** and pick the zip. The command line does the same: `tposeidon launcher publish --launcher <zip>`.
 2. Press **Publish**.
 
 When a player's launcher opens and finds a newer version, it downloads the changed files, checks them, and shows **Restart to update**. Pressing it replaces the files and opens the new launcher. The earlier launcher stays for one step back (**Go back to the earlier launcher** in Options).
@@ -109,7 +111,7 @@ Every publish is signed. The first publish, or the first launcher you build, cre
 - `tposeidon backup` and the panel's backup copy the key next to the database dump.
 - **Keep the key private.** Whoever has it can push files to your players.
 - If you lose the key, launchers you already handed out refuse your updates. Restore the key file from your backup. If you cannot, build and hand out new launchers.
-- If you think someone else may have the key, change it. In the Publish section press **Change the signing key...**, or run `tposeidon launcher rotate-key --yes`. The new key is signed with the old one, so launchers you already handed out follow the change at your next publish. Keep the old key's backup until your players have updated. A launcher can follow at most eight changes. After that, hand out a newly built launcher.
+- If you think someone else may have the key, change it. On the **Publish** page press **Change the signing key...**, or run `tposeidon launcher rotate-key --yes`. The new key is signed with the old one, so launchers you already handed out follow the change at your next publish. Keep the old key's backup until your players have updated. A launcher can follow at most eight changes. After that, hand out a newly built launcher.
 - `tposeidon launcher key` prints the public key.
 
 See also [Hosting securely](Hosting-securely).

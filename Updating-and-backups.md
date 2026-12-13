@@ -11,11 +11,13 @@ tposeidon stop
 tposeidon backup
 ```
 
-In the panel: stop the servers, open the "..." menu and choose **Back up the database**. If the servers still run, the panel says "Stop the servers before a backup."
+In the panel: stop the servers and press **Back up** in the main window. If the servers still run, the panel says "Stop the servers before a backup."
 
 The backup is a file in the `backups` folder inside your tPoseidon folder. Its name looks like `tposeidon-20261031-120000.dump`. The panel and the command print the full path.
 
-Next to it the backup copies your launcher signing key (`tposeidon-<time>.launcher-signing-key.json`), if you have one. Keep these files private. Copy the `backups` folder to another disk or another PC now and then. A backup on the same disk does not help if the disk dies.
+Next to it the backup copies your launcher signing key (`tposeidon-<time>.launcher-signing-key.json`), if you have one. Keep these files private. Your own content is in the `server-data` folder. Copy that one too, the database backup does not include it.
+
+Copy the `backups` folder to another disk or another PC now and then. A backup on the same disk does not help if the disk dies.
 
 ### How the backup works
 
@@ -36,31 +38,50 @@ In the panel, choose **Start without a backup**.
 
 ## Update to a new version
 
-1. Read the release notes. They list the changes and the known issues. A release that changes the database says so at the top.
-2. Stop the servers:
+Read the release notes first. They list the changes. A release that changes the database says so at the top.
+
+### The easy way: Update now
+
+The panel looks for a new release when it starts and every six hours after that. When there is one, a bar appears at the top of the panel.
+
+1. Click **Update now**.
+2. The panel downloads the release and checks its signature. If anything does not match, it stops there and nothing is changed.
+3. If a GM is connected, your players get a notice with a countdown.
+4. The servers stop and the database is backed up.
+5. The program is replaced, and everything starts again.
+
+If the new version does not start, the panel puts the old version and your backup back.
+
+You choose how this works in **Settings**, **tPoseidon updates**: only tell me, one click (the default), or automatic at a certain hour. You also set the length of the countdown there.
+
+On Linux, or without the panel:
 
 ```
-tposeidon stop
+tposeidon update check
+tposeidon update install
+tposeidon update status
 ```
 
-3. Make a backup:
+If an update was interrupted, for example by a power cut, `tposeidon update recover` puts the old version back.
 
-```
-tposeidon backup
-```
+### With the installer
 
-4. Close the control panel and the launcher.
-5. Download the new Windows package from https://github.com/DeltaForceT/tPoseidon/releases and unpack it over the old folder. Say yes to replace files.
-6. Start the servers:
+Download the new `tposeidon-setup-<version>-win-x64.exe`, stop your servers, make a backup, close the panel, and run the installer over the same folder.
 
-```
-tposeidon start
-```
+### By hand, with the zip
 
-### What stays when you unpack over the old folder
+1. Stop the servers: `tposeidon stop`
+2. Make a backup: `tposeidon backup`
+3. Close the control panel and the launcher.
+4. Unpack the new package over the old folder. Say yes to replace files.
+5. Start the servers: `tposeidon start`
+
+### What stays
 
 - `tposeidon.json` (your settings)
-- `server-data\`
+- `server-data\` (your content, events, drops and shops)
+- `updates\` (what your players' launchers download)
+- `launcher-signing-key.json`
 - `backups\`
 - `log\`
 
@@ -84,12 +105,16 @@ When the release notes begin with this note, the first start changes how your da
 - Once a newer version has touched your database, do not go back to an older version. The older version may not read the data.
 - If you need to go back, restore the backup that you made before the update, and use the older package.
 
-Version numbers look like `0.MINOR.PATCH-beta`, for example `0.75.2-beta`.
+Version numbers look like `1.0.0`: MAJOR.MINOR.PATCH.
 
-- A fix-only release raises PATCH. It goes straight over the previous version.
-- A release with database changes raises MINOR and says so at the top of its notes.
+- A fix-only release raises PATCH, for example `1.0.1`. It goes straight over the previous version.
+- A release with bigger changes raises MINOR. If it changes the database, it says so at the top of its notes.
 
-During the beta, only the newest version gets fixes. Security fixes can come out at any time.
+Only the newest version gets fixes. Security fixes can come out at any time.
+
+### From 0.92 to 1.0
+
+1.0 changes the database, so back up first. Update all your servers together, a 0.92 server and a 1.0 server cannot work side by side. The panel looks different now: the "..." menu is gone, and [The control panel](The-control-panel) says where everything went. If you want the installer to look after your server from now on, run it and choose the folder your server is in.
 
 ## Restore a backup
 

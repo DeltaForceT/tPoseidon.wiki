@@ -6,16 +6,16 @@ This page takes you from nothing to a running server. It takes about 15 minutes.
 
 | Item | Details |
 |---|---|
-| Windows | 64-bit (x64). The release packages are for Windows only. |
+| Windows or Linux | Windows 10 or 11 (64-bit), or Linux x64. |
 | PostgreSQL | Version 14 or newer. I test on 16, so pick 16 or 17 if you can. |
 | The KR 2014 client | The 2014.01.28 KR client, your own copy. I do not provide it and I do not link to it. |
-| A folder you can write to | For example `C:\tPoseidon`. tPoseidon saves its settings, logs and backups next to the program. Do not use `C:\Program Files`. |
+| A folder you can write to | tPoseidon saves its settings, logs and backups next to the program. Do not use `C:\Program Files`. |
 
 ## Step 1. Install PostgreSQL
 
 PostgreSQL keeps your accounts and characters. You install it once. tPoseidon creates its own database and its own limited login later, during setup.
 
-### Option A. Windows installer
+### Option A. Windows installer for PostgreSQL
 
 1. Download the Windows installer from the PostgreSQL website: https://www.postgresql.org/download/windows/
 2. Run it and keep the default choices. You can untick "Stack Builder" at the end.
@@ -23,6 +23,8 @@ PostgreSQL keeps your accounts and characters. You install it once. tPoseidon cr
 4. Leave the port at `5432`.
 
 PostgreSQL now runs as a Windows service and starts with Windows. If setup later says that nothing answered on port 5432, press the Windows key, type `services.msc`, open it, find the service whose name starts with `postgresql` and start it.
+
+On Linux, install the `postgresql` package of your distribution and set a password for the `postgres` user.
 
 ### Option B. Docker
 
@@ -69,51 +71,68 @@ Never open port 5432 to the internet. Players never need it.
 
 ## Step 2. Download tPoseidon
 
-1. Open the Releases page: https://github.com/DeltaForceT/tPoseidon/releases
-2. Download the newest Windows package. It is a `.zip` file with a name like `tposeidon-<version>-win-x64.zip`.
-3. Unpack it into a folder you can write to, for example `C:\tPoseidon`.
+Open the Releases page: https://github.com/DeltaForceT/tPoseidon/releases
 
-In this folder you will find `tposeidon.cmd` (the command line) and `tposeidon-panel.cmd` (the control panel).
+| File | For |
+|---|---|
+| `tposeidon-setup-<version>-win-x64.exe` | Windows. The installer, and the easiest way. |
+| `tposeidon-<version>-win-x64.zip` | Windows. The same program as a plain folder. |
+| `tposeidon-<version>-linux-x64.tar.gz` | Linux. |
+| `tposeidon-launcher-<version>-win-x64.zip` | Your friends. They do not need the server. See [Playing and the launcher](Playing-and-the-launcher). |
+
+### The installer
+
+1. Open `tposeidon-setup-<version>-win-x64.exe`. It needs no administrator rights.
+2. Windows may show a blue window that says it protected your PC, because the installer has no paid certificate. Click **More info**, then **Run anyway**.
+3. Pick a language and a folder.
+4. The setup of your server opens by itself. Go on with step 3.
+
+It adds its shortcuts, and you can remove it in the installed apps of Windows. Your settings and backups stay unless you tick the box to delete them. Your database and your game client are never touched.
+
+### The zip
+
+Unpack it into a folder you can write to, for example `C:\tPoseidon`. Open `tposeidon-panel.cmd`. The setup opens by itself the first time.
+
+### Linux
+
+Unpack the `.tar.gz` in your home folder, open a terminal there and run `./tposeidon setup`. On this page, read `./tposeidon` where it says `tposeidon`.
 
 ## Step 3. Run setup
 
-You can use the command line or the panel. Both ask the same questions. Pick one.
+It takes about five minutes. Go through the pages with **Next** and **Back**.
 
-### Option A. Setup on the command line
+| Page | What to do |
+|---|---|
+| Welcome | Press **Get started**. |
+| Game client | Press **Browse...** or paste the folder path, then press **Check folder**. The scan lists what is missing. Press **Fix** to repair what can be repaired. See [Client check](Client-check). |
+| Who will play | Choose **Only this computer**, **Friends on my network** or **Anyone on the internet**. For the last two, type the address. See [Choosing who plays](Choosing-who-plays). |
+| Database | Type the host, port, database name, admin login and admin password. Press **Test connection**. |
+| Ports | Keep the defaults. Change a port only if another program already uses it. |
+| Your game account | Type an account name and a password twice. Choose which account Play logs in with. |
+| Server rates | EXP, TM, Galder and item drops. 1 is the original game. |
+| Item shop cash | **Free**: everything costs nothing. **Balance**: each account has cash that you hand out. **Disabled**: the shop can be browsed but not used. |
+| Guild coins | The coins a guild earns for each guild game it wins. The default is 100. |
+| Character slots | How many characters each account can have, 1 to 8. The default is 4. |
+| Preparing your server | The setup builds the game data and the database. If it fails, press **Try again**. |
+| You're all set | Leave the box ticked and press **Finish**. Your servers start and the panel opens. |
 
-1. Open the folder `C:\tPoseidon` in Windows Explorer.
-2. Click the address bar at the top, type `cmd` and press Enter. A black window opens in that folder.
-3. Type this and press Enter:
+Setup saves your settings in `tposeidon.json` in the tPoseidon folder. This file holds the database password. Keep it private. The admin password of PostgreSQL is used once and not saved.
+
+### Setup on the command line
+
+Use this on Linux, on a server without a screen, or if you prefer it. Open a terminal in the tPoseidon folder and run:
 
 ```
 tposeidon setup
 ```
 
-If you use PowerShell instead of `cmd`, type `.\tposeidon setup`.
+If you use PowerShell, type `.\tposeidon setup`. It asks the same questions, except for the rates. Those start at 1x, and you change them in the panel under **Settings**, **Rules**.
 
-Setup asks these questions, in this order:
-
-1. **Client folder.** The folder where your KR 2014 client is installed. Setup checks it at once and lists what is missing or wrong. It offers to fix what has a known fix. Each fix keeps a backup. See [Client check](Client-check).
-2. **Who connects to this server.** Choose "only this computer", "computers on my local network" or "players over the internet". See [Choosing who plays](Choosing-who-plays). For the last two, setup asks for the address and prints the ports to open.
-3. **Item shop cash.** Choose `free` (every item costs nothing), `balance` (each account has cash that you hand out with `tposeidon cash`) or `disabled` (the shop can be browsed but not used).
-4. **Guild coins.** How many coins a guild earns for each guild game it wins. The default is 100. Use 0 to give none.
-5. **Characters each account can have.** A number from 1 to 8. The default is 3.
-6. **PostgreSQL host, port and database name.** The defaults are `localhost`, `5432` and the default database name.
-7. **PostgreSQL admin login and password.** Setup uses them once to create the database and a login that can only use that database.
-8. **Game data.** Setup reads the game data it needs from your client and builds the server data. This runs once.
-9. **Database tables.** Setup creates the tables.
-10. **Your game account.** Choose a name and a password. This is your own account to play with.
-11. **Play logs in with.** The account that the Play function uses. Press Enter to use the account you just made.
-
-Setup saves your settings in `tposeidon.json` next to the program. This file holds the database password. Keep it private.
-
-You can add options to skip questions. They are all optional. Examples:
+You can add options to skip questions. They are all optional. Example:
 
 ```
 tposeidon setup --client "D:\Games\Trickster" --audience lan --public-ip 192.168.1.20
 ```
-
-All setup options:
 
 | Option | Meaning |
 |---|---|
@@ -131,56 +150,28 @@ All setup options:
 | `--home <folder>` | The tPoseidon folder, if you are not in it |
 | `-y`, `--yes` | Accept the defaults and do not ask |
 
-### Option B. Setup in the control panel
-
-1. Double-click `tposeidon-panel.cmd`.
-2. The first time, the panel opens the setup wizard by itself. Later you can open it again from the "..." menu, **Run first-time setup...**. You cannot run it while the servers are running. Stop them first.
-3. Go through the pages. Use **Next** and **Back**.
-
-| Page | What to do |
-|---|---|
-| Welcome | Press **Get started**. |
-| Game client | Press **Browse...** or paste the folder path, then press **Check folder**. The scan lists what is missing. Press **Fix** to repair what can be repaired. See [Client check](Client-check). |
-| Who will play | Choose **Only this computer**, **Friends on my network** or **Anyone on the internet**. For the last two, type the address. |
-| Database | Type the host, port, database name, admin login and admin password. Press **Test connection**. |
-| Ports | Keep the defaults. Change a port only if another program already uses it. |
-| Your game account | Type an account name and a password twice. Choose which account Play logs in with. |
-| Item shop cash | Choose **Free**, **Balance** or **Disabled**. |
-| Guild coins | Type the coins for each guild game win. |
-| Character slots | Type a number from 1 to 8. |
-| Preparing your server | The wizard builds the game data and the database. Wait for "Everything is ready". If it fails, press **Try again**. |
-| You're all set | Press **Start servers** or **Open panel**. |
-
 ## Step 4. Start the servers
 
-On the command line:
+In the panel, press the green start icon in the top bar. On the command line:
 
 ```
 tposeidon start
 tposeidon status
 ```
 
-`tposeidon start` checks the database and starts every server. `tposeidon status` shows what is running, the ports and where the logs are.
+`tposeidon status` shows what is running, the ports and where the logs are.
 
-In the panel: press the green start-all button in the top bar ("Start all servers, one by one").
-
-To stop everything:
-
-```
-tposeidon stop
-```
-
-PostgreSQL keeps running. Your system manages it.
+To stop everything, press the stop icon or run `tposeidon stop`. PostgreSQL keeps running.
 
 ## Step 5. Play
+
+Press **Play** in the panel, or run:
 
 ```
 tposeidon play
 ```
 
 This starts your client pointed at your server and logs in with your Play account. More about this on [Playing and the launcher](Playing-and-the-launcher).
-
-In the panel you can press **Client** ("Launch the game client").
 
 ## If setup fails to connect to PostgreSQL
 
@@ -195,4 +186,4 @@ More fixes are on [Troubleshooting and FAQ](Troubleshooting-and-FAQ).
 
 ## Change your settings later
 
-Run `tposeidon setup` again whenever you want to change something. Your settings are in `tposeidon.json`.
+Everything setup asked can be changed in the panel under **Settings**. You can also run the setup again from **Settings**, **Maintenance**, or with `tposeidon setup`.

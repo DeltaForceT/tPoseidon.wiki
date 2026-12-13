@@ -5,6 +5,7 @@ The client check scans your game client folder and tells you what the server and
 ## Where to run it
 
 - **In setup.** Right after you choose the client folder, setup scans it. This happens in the setup wizard (page **Game client**, press **Check folder**) and in `tposeidon setup`.
+- **In the panel, any time.** Open **Settings**, **Game client**.
 - **On the command line, any time:**
 
 ```
@@ -23,7 +24,7 @@ Without `--client`, it uses the client folder from your setup.
 | Charts | `data/gulim14.fnt2` and `data/gulim13.fnt2`. The game server reads its level and stat charts from them. |
 | Map folder | `data/map` exists. The server builds its world from it. |
 | Address | The server address inside the client. The KR 2014 client always connects to lobby port 9980, so your lobby port must be 9980. |
-| Client settings | The client's settings in the Windows registry, read only. It warns if `Use3DEffect` is 0, because warp and portal effects do not show then. Turn it on in the launcher's game settings. |
+| Client settings | The client's settings in the Windows registry, read only. It warns if `Use3DEffect` is 0, because warp and portal effects do not show then. Turn it on in the launcher's **Options**. |
 | Client running | Warns if the client runs from this folder. Close it before you fix anything. |
 | World data | Every portal leads to a map that has an arrival point. Every NPC, shop and skill shop point exists on its map. Monster regions exist on their maps. Every map file has a map table row, and the other way round. Findings are listed by map. |
 
@@ -80,6 +81,8 @@ tposeidon client fix --restore --only map-points
 ```
 
 The scan remembers the files it made in `tposeidon-client-fixes.json` in the client folder. If that file is damaged, the message tells you to delete it. It only remembers which files the scan created.
+
+**Your own content.** When you press Play, the content packs and events you made are added to your own client too. **Settings**, **Maintenance** has a button that puts the original game data back. See [Making your own content](Making-your-own-content).
 
 ## Shared client packs
 

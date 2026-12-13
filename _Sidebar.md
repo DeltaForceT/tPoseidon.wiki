@@ -12,13 +12,14 @@
 **Run your server**
 
 - [The control panel](The-control-panel)
-- [Client check](Client-check)
 - [Game master tools](Game-master-tools)
+- [Client check](Client-check)
 - [Updating and backups](Updating-and-backups)
 - [Hosting securely](Hosting-securely)
 
-**For your players**
+**Make it yours**
 
+- [Making your own content](Making-your-own-content)
 - [Making your own launcher](Making-your-own-launcher)
 
 **Help**
