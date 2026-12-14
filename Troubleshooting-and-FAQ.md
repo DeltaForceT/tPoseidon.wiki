@@ -181,7 +181,7 @@ If a bug lets someone crash a server from outside, change another player's data,
 
 **Is it free?** Yes. tPoseidon is free software under the [GNU GPL, version 3 or later](https://github.com/DeltaForceT/tPoseidon/blob/main/LICENSE). You can run it, host it, change it and share it. If you give a changed version to others, give them the source too.
 
-**Does it come with the game?** No. Every player needs their own KR 2014 client (the 2014.01.28 KR client). Do not ask for client files in the project's spaces. Posts that share or ask for them are removed.
+**Does it come with the game?** No. Every player needs their own unmodified KR 2014 client (the 2014.01.28 KR client). Clients from other servers often have changed data files or a patched program, and tPoseidon then shows wrong text, wrong items or crashes. Start from a clean copy; tPoseidon makes its own changes and keeps a backup of every file it changes. Do not ask for client files in the project's spaces. Posts that share or ask for them are removed.
 
 **Does it run on Linux or macOS?** Linux x64, yes: the servers and the `tposeidon` command work there. The panel on Linux has had less testing than on Windows, and the game client needs Wine. There is no macOS package, because I cannot test it.
 

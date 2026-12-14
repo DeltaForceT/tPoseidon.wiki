@@ -8,7 +8,7 @@ This page takes you from nothing to a running server. It takes about 15 minutes.
 |---|---|
 | Windows or Linux | Windows 10 or 11 (64-bit), or Linux x64. |
 | PostgreSQL | Version 14 or newer. I test on 16, so pick 16 or 17 if you can. |
-| The KR 2014 client | The 2014.01.28 KR client, your own copy. I do not provide it and I do not link to it. |
+| The KR 2014 client | The 2014.01.28 KR client, your own **unmodified** copy, straight from the original installer or archive. A client changed by another server or tool (translated files, a patched program, other data files) breaks tPoseidon in ways that are hard to see. I do not provide it and I do not link to it. |
 | A folder you can write to | tPoseidon saves its settings, logs and backups next to the program. Do not use `C:\Program Files`. |
 
 ## Step 1. Install PostgreSQL

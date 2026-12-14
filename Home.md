@@ -10,7 +10,7 @@ Version 1.0.0 is the first release out of beta. That does not mean it is free of
 
 1. Windows 10 or 11 (64-bit), or Linux x64.
 2. PostgreSQL 14 or newer. It stores accounts and characters. The [Installing](Installing) page shows how.
-3. The 2014.01.28 KR game client. Every player uses their own copy. I do not provide it, and I do not link to it.
+3. The 2014.01.28 KR game client, unmodified. Every player uses their own clean copy, not one changed by another server or tool. I do not provide it, and I do not link to it.
 
 Nothing else. The release packages carry their own .NET runtime.
 
