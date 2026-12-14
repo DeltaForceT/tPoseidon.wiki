@@ -49,7 +49,7 @@ What changed in each version is in the [changelog](https://github.com/DeltaForce
 
 ## Help and community
 
-Join the Discord server: https://discord.gg/RAfSMmBm7
+Join the Discord server: https://discord.gg/7nvdKhMhE
 
 - `#announcements`: every new release.
 - `#help-setup`: questions about installing and hosting.

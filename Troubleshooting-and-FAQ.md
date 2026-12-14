@@ -168,7 +168,7 @@ If I can make the bug happen on my own server, I can usually fix it. I need the 
 
 4. **Add a screenshot** of the error or the wrong text. For movement, animation or timing, a short video is better.
 5. **Send one bug per report.**
-   - On Discord, post in `#bug-reports` with the template in the channel: https://discord.gg/RAfSMmBm7
+   - On Discord, post in `#bug-reports` with the template in the channel: https://discord.gg/7nvdKhMhE
    - Or use the GitHub form: https://github.com/DeltaForceT/tPoseidon/issues/new?template=bug_report.yml
 
 Always write your **version** (for example `1.0.0`), your Windows or Linux version, and how you installed PostgreSQL (the installer or Docker).
@@ -197,4 +197,4 @@ If a bug lets someone crash a server from outside, change another player's data,
 
 **What works and what does not?** See [SYSTEMS.md](https://github.com/DeltaForceT/tPoseidon/blob/main/docs/beta/SYSTEMS.md) for what works, what needs testing, and what is not built yet.
 
-**Where can I ask a question?** In `#help-setup` on Discord: https://discord.gg/RAfSMmBm7
+**Where can I ask a question?** In `#help-setup` on Discord: https://discord.gg/7nvdKhMhE

@@ -25,5 +25,5 @@
 **Help**
 
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
-- [Discord](https://discord.gg/RAfSMmBm7)
+- [Discord](https://discord.gg/7nvdKhMhE)
 - [Downloads](https://github.com/DeltaForceT/tPoseidon/releases)
