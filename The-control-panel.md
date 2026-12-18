@@ -26,7 +26,7 @@ When you start the servers and the database was last used by an older version, t
 | Window | Pages |
 |---|---|
 | **GM** | Players, Blocks and penalties, Guilds, Spawns, Events, Announcements, Map tools, My GM |
-| **Tools** | Map editor, Shops, My Shop, Fashion, Drops, Events, Content packs |
+| **Tools** | Map editor, Fashion, Game data editor, Translation studio, Events, Content packs |
 | **Launcher** | Build a launcher, Share server file, News, Banner, Maintenance, Client files, Publish, History |
 | **Security** | Connection guard, Player accounts, GM accounts |
 | **Settings** | Rules, Network, Game client, tPoseidon updates, Panel and language, Maintenance |
@@ -43,7 +43,7 @@ When you start the servers and the database was last used by an older version, t
 |---|---|
 | **Rules** | The EXP, TM, Galder and item drop rates, guild coins for each win, character slots for each account, item shop cash, and the bank limit. |
 | **Network** | The database connection, the ports, and who will play with the public address. Stop the servers before you save here. |
-| **Game client** | The client folder with its scan, the Play account, the client language and the game window. |
+| **Game client** | The client folder with its scan, the Play account and the game window. The client language is in **Tools**, **Translation studio**. |
 | **tPoseidon updates** | How and when tPoseidon updates itself. |
 | **Panel and language** | The language, the bubble, fewer animations, the notes after an update, and the startup intro. |
 | **Maintenance** | Back up now, open the data folder, put the original game data back into your client, run the first-time setup again. |
@@ -59,7 +59,7 @@ The rates are multipliers. 1 is the original game, 2 is double, 0.5 is half.
 - **Galder**: the money monsters drop and quests pay. Shop prices stay the same.
 - **Item drops**: the items monsters drop. 20 is the highest.
 
-When you save, players get the new rates right away. No restart is needed. To change what a single monster drops, use **Tools**, **Drops**.
+When you save, players get the new rates right away. No restart is needed. To change what a single monster drops, use **Tools**, **Game data editor**, **Monsters**.
 
 ## The bubble
 

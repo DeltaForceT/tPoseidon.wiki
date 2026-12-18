@@ -89,16 +89,13 @@ The lobby refuses a login when the account is still marked as logged in. This ca
 
 ### The client closes right after Play, or I see `?????` for names
 
-The client language does not match your client's game data.
+The client's language files and the servers don't match.
 
-1. In the panel open the arrow beside **Play** and find **Client language**.
-2. Try **English** or **Korean**, or go back to **Automatic (from the game data)**.
+1. Open **Tools**, **Translation studio**, **Client language** and look at **Status** and the client check banner.
+2. Press **Apply** again for your language, or **Restore original** to go back to Korean.
 3. Restart the servers.
-4. Open the panel log and find the line that starts with "Client mode". It says which of `data/libconfig.dat` and `data/libconfig_eng.dat` the client and the servers use.
 
-### Korean text looks wrong
-
-Choose the **Client language** that matches your client (see above). In Korean mode the client loads `data/libconfig.dat` and `data/libconfig.idx`. In English mode it loads `data/libconfig_eng.dat`, `data/libconfig_eng.idx` and `data/tahoma12.fnt`.
+If you edited `libconfig_eng.dat` or another language file by hand or with another tool, press **Restore original** and make your changes in the [Game data editor](Game-data-editor) instead.
 
 ### Warp and portal effects are missing
 
@@ -171,7 +168,7 @@ If I can make the bug happen on my own server, I can usually fix it. I need the 
    - On Discord, post in `#bug-reports` with the template in the channel: https://discord.gg/7nvdKhMhE
    - Or use the GitHub form: https://github.com/DeltaForceT/tPoseidon/issues/new?template=bug_report.yml
 
-Always write your **version** (for example `1.0.0`), your Windows or Linux version, and how you installed PostgreSQL (the installer or Docker).
+Always write your **version** (for example `1.1.0`), your Windows or Linux version, and how you installed PostgreSQL (the installer or Docker).
 
 ### Security problems
 
@@ -185,7 +182,7 @@ If a bug lets someone crash a server from outside, change another player's data,
 
 **Does it run on Linux or macOS?** Linux x64, yes: the servers and the `tposeidon` command work there. The panel on Linux has had less testing than on Windows, and the game client needs Wine. There is no macOS package, because I cannot test it.
 
-**Can I change the rates?** Yes. **Settings**, **Rules** in the panel has EXP, TM, Galder and item drops. What a single monster drops is in **Tools**, **Drops**.
+**Can I change the rates?** Yes. **Settings**, **Rules** in the panel has EXP, TM, Galder and item drops. What a single monster drops is in **Tools**, **Game data editor**, **Monsters**. A rate event raises them for a weekend.
 
 **Can I add my own maps, quests or clothes?** Yes, without code. See [Making your own content](Making-your-own-content).
 

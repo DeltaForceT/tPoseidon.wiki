@@ -20,7 +20,7 @@ Without `--client`, it uses the client folder from your setup.
 | Check | What it looks at |
 |---|---|
 | Client program | `Trickster.bin` or `Trickster.exe` is in the folder, and it is the KR 2014 build that tPoseidon knows (the 2014.01.28 KR client). |
-| Language files | The libconfig, index and font set for the client language mode. See "Client language" on [Playing and the launcher](Playing-and-the-launcher). |
+| Language files | The libconfig, index and font set for the client language mode. See [Translating your client](Translating-your-client). |
 | Charts | `data/gulim14.fnt2` and `data/gulim13.fnt2`. The game server reads its level and stat charts from them. |
 | Map folder | `data/map` exists. The server builds its world from it. |
 | Address | The server address inside the client. The KR 2014 client always connects to lobby port 9980, so your lobby port must be 9980. |

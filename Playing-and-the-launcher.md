@@ -51,18 +51,7 @@ Nothing is changed while the client is running. See [Client check](Client-check)
 
 ### Client language
 
-The panel has the **Client language** behind the arrow beside **Play**, and in **Settings**, **Game client**. The choices are **Automatic (from the game data)**, **Korean** and **English**.
-
-- **Automatic** looks at the client's own game data. It starts the client in English mode when the text is translated, and in Korean mode when it is Korean.
-- English mode uses `data/libconfig_eng.dat`, `data/libconfig_eng.idx` and `data/tahoma12.fnt`.
-- Korean mode uses `data/libconfig.dat` and `data/libconfig.idx`.
-- You do not need both sets. If the chosen mode lacks its files, Play makes copies of the other set.
-
-After you change the language, restart the servers so they read the matching game data. Play uses the new language from its next start.
-
-The panel log has a line that starts with "Client mode". It says which mode was chosen and why.
-
-If the client closes right after Play, or you see `?????` instead of names, change **Client language** and look at that log line.
+The client language is set in **Tools**, **Translation studio**, **Client language** (the arrow beside **Play** opens it too). Pick English, Brazilian Portuguese, Japanese, Simplified Chinese or Korean and press **Apply**, then restart the servers. **Restore original** puts your client back as it was. The whole page is on [Translating your client](Translating-your-client).
 
 ## Part 2. Friends who play from other PCs
 

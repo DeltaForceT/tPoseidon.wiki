@@ -19,7 +19,9 @@
 
 **Make it yours**
 
+- [Translating your client](Translating-your-client)
 - [Making your own content](Making-your-own-content)
+- [Game data editor](Game-data-editor)
 - [Making your own launcher](Making-your-own-launcher)
 
 **Help**

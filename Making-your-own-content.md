@@ -51,9 +51,7 @@ The editor lists every problem before it saves. New and changed quests made here
 
 ## Shops
 
-**Tools**, **Shops** shows every NPC seller on every map with its goods. Add or remove an item, change the price rate, mark it as out of stock, or add a seller. **Save and apply** tells you when the servers use it. The game sorts NPC goods by price, cheapest first.
-
-**Tools**, **My Shop** is the cash shop. Search for an item, set a price and press **Save and put on sale**. The panel shows the shop window the way players will see it. Publish a launcher update so your players get the new list.
+NPC sellers and the My Shop cash shop are now sections of the [Game data editor](Game-data-editor) (**Tools**, **Game data editor**, **Shops** and **My Shop**). They work as before. Publish a launcher update after changing My Shop, so your players get the new list.
 
 ## Fashion
 
@@ -74,15 +72,11 @@ More in the [fashion guide](https://github.com/DeltaForceT/tPoseidon/blob/main/d
 
 ## Drops
 
-Decide what monsters drop and what drilling finds.
-
-1. Choose a map, then a monster or **Drilling**.
-2. The list shows every item with its chance for one kill or one find.
-3. Search for an item, set the chance and the count, and press **Add**.
+What each monster drops is in the [Game data editor](Game-data-editor), **Monsters**, on the monster's own card. What drilling finds on a map, and what every monster on that map drops, is in the **Drops** window of the map editor; it follows the map you have open.
 
 A drop can have a first and a last day, and it can count on every map. **Change** or **Turn off** an original drop, and **Put the original back** when you want it again. Running servers use a change right away.
 
-To make everything drop more, change the rate in **Settings**, **Rules** instead.
+To make everything drop more, change the rate in **Settings**, **Rules**, or plan a rate event (below).
 
 ## Events
 
@@ -91,6 +85,10 @@ Halloween, Christmas, New Year and Valentine's Day come ready-made, with their c
 Megalopolis can wear its Halloween or Christmas decorations while the event runs. Players get the decorated map through the launcher, so keep the panel open when an event starts by date.
 
 You can also make your own event with your own characters, quests, monsters and rewards.
+
+**Rate events** raise EXP, TM, Galder and item drops, and the chances of compounding, maturing, refining and random drilling spots, for as long as they run. 1 is normal, 2 is double. Every event has these on its **Rates** tab.
+
+**The Planner** shows every event on a calendar by month, week or day. Click a day to plan an event there, or drag an event to move it. Planned events start and end by themselves, with no restart.
 
 ## Content packs
 
