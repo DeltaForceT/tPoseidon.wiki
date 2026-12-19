@@ -25,13 +25,16 @@ What you make is saved as a **content pack** in `server-data/content`. A pack ho
 
 Undo and redo work for everything.
 
-**A new map.** Press **New map...**, choose a map to start from, and give it a number, a name and a file name. It opens with the art and walls of the old map and without its NPCs and monsters. Add a portal that leads there, and one that leads back. Save, and restart the game servers.
+**Map music.** Press **Map music** in the bar above the map. The window shows the music the open map has now (or that it has none) and the original music, and lists the music files in your client's `data/music` folder. Pick a file and press **Use for this map**; the map plays it in the game from then on. If the panel can play the file type (mp3 and wav on Windows), **Preview** plays the first seconds, and if it cannot, there is no preview. **No music** removes the music from a map that has other sounds, and **Back to the original** undoes your choice for that map. The window also lists every map whose music you changed. The choice goes into the same game pack as the Game data editor: it is written into your client files and the server copy, kept in the pack's backups, sent to players by the launcher like any other pack change, and it stays after you run the client translator. The game server does not read map music, so it needs no restart. If the game client is running, close it and choose again so the files can be written.
+
+**A new map.** Press **New map...**, choose a map to start from, and give it a number, a name and a file name. It opens with the art and walls of the old map and without its NPCs and monsters. The window also has an optional **Background music** box, so the new map can start with music; you can change it later with **Map music**. Add a portal that leads there, and one that leads back. Save, and restart the game servers.
 
 ## NPC dialogues
 
 Click an NPC on the map. You see its picture and a preview of what it says.
 
 - **Easy**: tick what the NPC offers, write its lines, and add a reward or a quest.
+- **My Shop Cash as a reward**: in the block editor, add **Give My Shop Cash** with an amount to an answer, for example after "Reward", and the player gets that much cash in the My Shop. **Take My Shop Cash** takes it back (the balance never goes below 0). The preview shows it, and the player sees a line with the new balance. It works when the item shop of your server keeps a balance (the cash setting is **balance**).
 - **Script**: the same dialogue as a script. Mistakes are shown while you type. The [scripting reference](https://github.com/DeltaForceT/tPoseidon/tree/main/docs/scripting) has the language.
 - **Flow**: the whole dialogue as a chart. Red boxes need attention.
 

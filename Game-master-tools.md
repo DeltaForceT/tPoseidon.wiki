@@ -50,7 +50,7 @@ On **Players** and **Blocks and penalties** you choose the player once, at the t
 
 | Page | What you can do |
 |---|---|
-| **Players** | See where everyone is, teleport, give items (also to the cash box and to My Camp), teach a skill, set the level and the TM level, send a memo, give membership, kick, close a player's My Camp, shop or chat room. |
+| **Players** | See where everyone is, teleport, give items (also to the cash box and to My Camp), teach a skill, give or remove a guardian, set the level and the TM level, send a memo, give membership, kick, close a player's My Camp, shop or chat room. |
 | **Blocks and penalties** | Block a character for some minutes (normal, chat, trade, move, My Camp, shop, chat room), or penalize an account for a length of time. |
 | **Guilds** | Move guild members, send memos, block or dissolve a guild, open or close guild games. |
 | **Spawns** | Summon monsters and NPCs by name from a picker. Remove monsters. |
@@ -120,6 +120,8 @@ Words in `<>` are needed. Words in `[]` are optional. Put text with spaces in qu
 | `set-level <name> <level>` | Raises an online character to a level, 1 to 400. A lower level is refused. |
 | `set-tm-level <name> <level>` | Raises the TM level of an online character. |
 | `learn-skill <name> <skillId> <level>` | Teaches an online character a skill. No TM points are used. |
+| `give-guardian <name> <guardian> <grade> <skillPoints> [skill=<skill>:<level> ...] [rune=<slot 1-5>:<rune>\|none ...]` | Gives a character a new guardian, made like a hatched one. The guardian is a type id or name from the guardian table, the grade is `0` or `plain`, or a number or title of the grade table (for example `Legendary`), skill points are 0 to 255, `skill=` puts a skill card skill (id or name) on it at level 1 to 10 (at most 8), `rune=` puts a rune stone in rune slot 1 to 5 by rune skill id or name (`none` leaves the slot empty, a slot left out keeps the default rune). It takes the first free slot inside the character's guardian slots and is refused with a clear message when they are full. An online player sees it at once, an offline character at the next login. |
+| `remove-guardian <name> <slot>` | Removes the guardian in a guardian slot of a character, with its skills and rune stones. Slots count from 1, in the order of the guardian window. If it was the guardian that is out, the next one takes its place; if it was the last one, the character is back to before the awakening. An online player sees it at once, an offline character at the next login. |
 | `present <name> <itemId> [count]` | Puts items in the bag of a character who is in the game. |
 | `present-box <name> <itemId> [count] [hours]` | Puts items in the cash box. Hours is the period of a timed item. |
 
@@ -218,6 +220,7 @@ Other server-owner commands:
 | Command | What it does |
 |---|---|
 | `tposeidon cash --account <name> [--grant <amount>]` | Shows or changes item shop cash. |
+| `tposeidon cash --account <name> --take <amount>` | Takes item shop cash away. The balance never goes below 0. |
 | `tposeidon camp --character <name> --give <camp item id> [--count <n>]` | Adds My Camp items to the account's new items. |
 | `tposeidon camp --character <name> --all-matching <text>` | Adds every My Camp item whose name or id matches the text, once each. |
 | `tposeidon guild-depot --guild <name> [--tabs <0-10>]` | Shows or sets how many depot tabs a guild has. |
@@ -243,6 +246,8 @@ Log in first with `@login <password>`, or turn the GM flag on from the GM window
 | `@learnskill <skillId> <level> [name]` | Teach yourself, or the named online character, a skill. |
 | `@level <level> [name]` | Raise yourself, or the named character, to a level (up to 400). |
 | `@tmlevel <level> [name]` | Raise your own TM level, or the named character's. |
+| `@giveguardian <name> <guardian> <grade> <skillPoints> [skill=<skill>:<level>] [rune=<slot 1-5>:<rune>\|none]` | Give a character a new guardian, made like a hatched one (same words as `give-guardian`). |
+| `@removeguardian <name> <slot>` | Remove the guardian in a slot of a character (same words as `remove-guardian`). |
 | `@color on\|off` | Show your chat lines in the GM colour. |
 | `@content reload` | Load your content packs again without a restart. |
 | `@script reload` | Load your scripts again without a restart. |

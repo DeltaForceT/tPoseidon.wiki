@@ -25,7 +25,7 @@ Things every section shares:
 ## The sections
 
 - **Skills.** Four tabs per skill. **Numbers**: mana, delay, range, cooldown and the effect table for every level, Master included. **Formula**: build damage, healing and buff formulas from blocks, with a plain sentence and live numbers against a test dummy. **Master item**: the item and count the skill master asks for. **Name and icon**: rename the skill, change its description and icon.
-- **Items.** Every column of every item, with its picture, description and effects. Use your own PNG for an item's icon or pictures.
+- **Items.** Every column of every item, with its picture, description and effects. Use your own PNG for an item's icon or pictures. **My Shop Cash when used** (the first row of the item): set an amount above 0 and the item is used up when a player uses it, adding that much My Shop Cash to the account. The player sees the new balance in a line and in the My Shop the next time it opens. Set it back to 0 for a normal item. It needs the item shop cash setting to be **balance**.
 - **Equipment.** Weapons, armour, accessories and fashion: stats, look, speed, maturing, and **Element and resistance** (you can add an element row to gear that has none). **Open in the Fashion studio** shows it on a character.
 - **Monsters.** Stats, rewards, speed, behaviour (including hits per swing), element and look, and **what it drops** on your server, map by map, with dates if you like. You can give a monster its own look from a drawing sheet.
 - **Recipes.** Compounding, mixing, maturing and the other making tables, and which NPC lists offer each recipe.

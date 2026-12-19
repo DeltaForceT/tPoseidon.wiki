@@ -41,12 +41,16 @@ When you start the servers and the database was last used by an older version, t
 
 | Page | What you set |
 |---|---|
-| **Rules** | The EXP, TM, Galder and item drop rates, guild coins for each win, character slots for each account, item shop cash, and the bank limit. |
+| **Rules** | The EXP, TM, Galder and item drop rates, guild coins for each win, character slots for each account, item shop cash, the level cap, the bank limit, and whether guild members can hurt each other in PvP. |
 | **Network** | The database connection, the ports, and who will play with the public address. Stop the servers before you save here. |
 | **Game client** | The client folder with its scan, the Play account and the game window. The client language is in **Tools**, **Translation studio**. |
 | **tPoseidon updates** | How and when tPoseidon updates itself. |
 | **Panel and language** | The language, the bubble, fewer animations, the notes after an update, and the startup intro. |
 | **Maintenance** | Back up now, open the data folder, put the original game data back into your client, run the first-time setup again. |
+
+**Level cap.** On the **Rules** page, the **Level cap** card sets the highest level a character can reach. Experience gained at the cap stops there: the bar does not move and nothing is lost or wrapped around. When someone reaches the top level, the whole server gets the original's announcement. The default, 0, follows the highest level in your client's EXP table (the data file `gulim14.fnt2` in the client's data folder), which is 400 in the unmodified client. You cannot set a cap above that table's highest level, because the client could not show it; the card tells you the limit it read. Modified clients with higher level caps carry a longer table, and the limit follows it by itself. The unmodified client's EXP table ends at level 400, so levels above 400 need a client that supports them. The change applies to the running game servers within a moment. A character who is already above a cap you lower keeps their level; they just stop gaining experience. A party of 12 is not possible: the game's party window has 6 slots, so the largest party is 6.
+
+**Guild members in PvP.** At the bottom of the **Rules** page, the **PvP** card has one switch: *Guild members can't hurt each other in PvP*. It is off by default, as in the original game. When you turn it on, a guild member's attacks and harmful skills do nothing to another member of the same guild, in PvP zones and in guild battles. Buffs and heals still work, and duels are not affected, because both players agree to a duel. The servers pick the change up while they run.
 
 Each page has its own **Save** button. It checks what you typed first. If something is wrong, it tells you and keeps the old settings.
 
