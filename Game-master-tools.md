@@ -50,7 +50,7 @@ On **Players** and **Blocks and penalties** you choose the player once, at the t
 
 | Page | What you can do |
 |---|---|
-| **Players** | See where everyone is, teleport, give items (also to the cash box and to My Camp), teach a skill, give or remove a guardian, set the level and the TM level, send a memo, give membership, kick, close a player's My Camp, shop or chat room. |
+| **Players** | The player inspector. Pick a character and see what they hold (inventory, warehouse, bank, galders, My Shop Cash and coupons), with every action for that player in its own section. See [The player inspector](#the-player-inspector). |
 | **Blocks and penalties** | Block a character for some minutes (normal, chat, trade, move, My Camp, shop, chat room), or penalize an account for a length of time. |
 | **Guilds** | Move guild members, send memos, block or dissolve a guild, open or close guild games. |
 | **Spawns** | Summon monsters and NPCs by name from a picker. Remove monsters. |
@@ -60,6 +60,34 @@ On **Players** and **Blocks and penalties** you choose the player once, at the t
 | **My GM** | Log your GM in as GM in the game, flying form, speed, immortal, invisible. |
 
 The panel shows what the server answered. Actions that you cannot take back ask you to confirm first.
+
+### The player inspector
+
+The **Players** page is built around one player. Type part of a character name, press **Find** and pick one. The character can be in the game or not. The top shows who they are: level, account, galders, bank, My Shop Cash and coupons. Below it is a row of sections, and every section works on the player you picked.
+
+| Section | What you can do |
+|---|---|
+| **Inventory** | See the bag with icons, names and counts. Sort the list, remove an item with the count you want, or give an item (to the bag, the cash box, a timed item or My Camp). |
+| **Warehouse** | The warehouse of that one character. Same list, sort, remove and give. |
+| **Bank** | The bank of the whole account, as in the original. Same list, sort, remove and give. |
+| **Money** | Add or take galders in the bag and in the bank, add or take My Shop Cash and coupons. A total never goes below 0. |
+| **Level** | Set the level and the TM level. |
+| **Skills** | Teach a skill. |
+| **Skill list** | Every skill the character has with its level. Remove a skill (no TM points are given back) or set a higher level. |
+| **Equipment** | What the character wears, slot by slot. Take an item off into the bag, delete it, wear an item from the bag, or create an item by its id and wear it. |
+| **Cards** | The card, skill card and star card items in the bag. Remove a count, or sort them (for a character who is not in the game). |
+| **Guardian edit** | The guardians of the character: change the level and the skill points, set or empty a rune slot, add, change or remove a skill card. |
+| **Lower level** | Take the character down to a lower level or a lower TM level. |
+| **My Camp items** | The My Camp items of the account, with new and stored counts. Remove a count. |
+| **Guardian** | Give or remove a guardian. |
+| **Account** | Membership (make a member, remove it), the other characters of the account, a new password. |
+| **Moderation** | Send a memo, kick. |
+| **My Camp and shop** | Close the My Camp, the personal shop or the chat room of the player. |
+| **Move** | Teleport the player to a map or next to a character, bring them to your GM. |
+
+The lists that are not about one player (who is where, members, create an account) wait behind the **Lists and accounts** button at the top.
+
+Removing and taking always ask you first and are written to the server log. A player who is in the game sees a change to the bag or the galders at once. The warehouse and the bank show the change the next time the player opens them, and an offline player finds everything at the next login. Equipment, skills, cards and the guardian are changed in the game server for a player who is in the game, and the client is refreshed at once; for an offline player the change is written to the database through the Master. Lowering a level or a TM level takes the stat points the automatic growth gave for the levels taken away and 4 bonus points per level (the TM level takes one unspent TM point per level), and a player who is in the game is logged out right away so the client reads the new values at the next login. There is no such function in the original game, so it is my own addition.
 
 For Halloween, Christmas and other seasonal events, use **Tools**, **Events**. See [Making your own content](Making-your-own-content).
 
@@ -124,6 +152,24 @@ Words in `<>` are needed. Words in `[]` are optional. Put text with spaces in qu
 | `remove-guardian <name> <slot>` | Removes the guardian in a guardian slot of a character, with its skills and rune stones. Slots count from 1, in the order of the guardian window. If it was the guardian that is out, the next one takes its place; if it was the last one, the character is back to before the awakening. An online player sees it at once, an offline character at the next login. |
 | `present <name> <itemId> [count]` | Puts items in the bag of a character who is in the game. |
 | `present-box <name> <itemId> [count] [hours]` | Puts items in the cash box. Hours is the period of a timed item. |
+| `inspect-take-item <name> <bag\|warehouse\|bank> <itemUid> <count>` | Takes a count of an item from a bag, warehouse (per character) or bank (per account). A count equal to the stack takes the whole item. A player in the game sees a bag change at once. It is logged. |
+| `inspect-give-item <name> <bag\|warehouse\|bank> <itemId> <count>` | Puts a count of an item into a bag, warehouse or bank, online or offline. It is logged. |
+| `inspect-sort <name> <warehouse\|bank>` | Tidies a warehouse or the bank into the order of the item table. |
+| `profile-learn-skill <name> <skillId> <level>` | Teaches a skill or raises it. No TM points are spent. A skill held at that level or higher is refused. It is logged. |
+| `profile-forget-skill <name> <skillId>` | Takes a skill away. No TM points are given back. It is logged. |
+| `profile-unequip <name> <itemUid>` | Takes a worn item off into the bag. |
+| `profile-delete-worn <name> <itemUid>` | Deletes a worn item. |
+| `profile-equip <name> <itemUid> <itemId> <slot>` | Wears a bag item in a slot; an item worn there goes back into the bag. |
+| `profile-give-worn <name> <itemId> <slot>` | Creates an equipment item and puts it on. |
+| `profile-take-card <name> <itemUid> <itemId> <count>` | Takes a count of a card item from the bag. |
+| `profile-sort-cards <name>` | Sorts the card items of a character who is not in the game by item number. |
+| `profile-guardian-level <name> <guardianSlot> <level>` | Sets a guardian's level (1-200); slots count from 1. |
+| `profile-guardian-points <name> <guardianSlot> <points>` | Sets a guardian's skill points (0-255). |
+| `profile-guardian-rune <name> <guardianSlot> <runeSlot> <runeSkillId> <guardianType>` | Puts a rune in a rune slot (1-5), or empties it with rune 0. |
+| `profile-guardian-skill <name> <guardianSlot> <skillId> <level>` | Sets a guardian skill card to a level 1-10, or removes it with level 0 (at most eight). |
+| `profile-lower-level <name> <level>` | Lowers the character to a lower level. A player in the game is logged out. |
+| `profile-lower-tm-level <name> <tmLevel>` | Lowers the character to a lower TM level. A player in the game is logged out. |
+| `inspect-galders <name> <bag\|bank> <amount>` | Adds galders (a positive amount) or takes them (a negative amount) from the bag or the account bank. The total never goes below 0. It is logged. |
 
 #### Your own GM character
 

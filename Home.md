@@ -4,7 +4,7 @@ tPoseidon is a free server emulator for the Trickster Online KR 2014 client. It 
 
 I aim for the original game: the same screens, the same flow, the same mechanics, and 1x rates out of the box. When you want your own world, the control panel has editors for maps, NPCs, quests, clothes and events, a Game data editor for skills, items, monsters, shops and much more, and a translator that turns the client into English, Brazilian Portuguese, Japanese or Simplified Chinese.
 
-The current version is 1.2.0. That does not mean it is free of bugs. See [Troubleshooting and FAQ](Troubleshooting-and-FAQ) when something breaks.
+The current version is 1.2.1. That does not mean it is free of bugs. See [Troubleshooting and FAQ](Troubleshooting-and-FAQ) when something breaks.
 
 ## What you need
 
@@ -47,7 +47,7 @@ What changed in each version is in the [changelog](https://github.com/DeltaForce
 - tPoseidon is free software under the [GNU GPL, version 3 or later](https://github.com/DeltaForceT/tPoseidon/blob/main/LICENSE). Run it, change it, host it and share it. If you give a changed version to others, give them the source too.
 - There are no wipes. Your accounts and characters live in your own database. Back up before every update.
 - Never share client or game files in this project's spaces. They do not belong to me and the license does not cover them.
-- Put your version in every bug report, for example `1.2.0`. The command `tposeidon status` prints it.
+- Put your version in every bug report, for example `1.2.1`. The command `tposeidon status` prints it.
 
 ## Help and community
 

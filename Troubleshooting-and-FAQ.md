@@ -168,7 +168,7 @@ If I can make the bug happen on my own server, I can usually fix it. I need the 
    - On Discord, post in `#bug-reports` with the template in the channel: https://discord.gg/7nvdKhMhE
    - Or use the GitHub form: https://github.com/DeltaForceT/tPoseidon/issues/new?template=bug_report.yml
 
-Always write your **version** (for example `1.2.0`), your Windows or Linux version, and how you installed PostgreSQL (the installer or Docker).
+Always write your **version** (for example `1.2.1`), your Windows or Linux version, and how you installed PostgreSQL (the installer or Docker).
 
 ### Security problems
 
